@@ -12,4 +12,4 @@ python -m http.server 1000
 
 Then open `http://localhost:1000`.
 
-The supplied Biology FLP contains 81 questions, so the default duration is 81 minutes.
+The included MDCAT 2024 Version B paper contains 180 questions with a 180-minute timer. Results are scored against the official KMU-MDCAT 2024 Code B answer key.

@@ -183,16 +183,17 @@
   }
 
   function renderResults(automatic) {
-    const hasAnswerKey = test.questions.every((q) => Number.isInteger(q.correct));
-    const correct = hasAnswerKey ? test.questions.filter((q, i) => answers[i] === q.correct).length : null;
-    const wrong = hasAnswerKey ? test.questions.filter((q, i) => answers[i] !== null && answers[i] !== q.correct).length : null;
+    const hasAnswerKey = test.questions.every((q) => Number.isInteger(q.correct) || (Array.isArray(q.correct) && q.correct.length));
+    const isCorrect = (q, answer) => Array.isArray(q.correct) ? q.correct.includes(answer) : answer === q.correct;
+    const correct = hasAnswerKey ? test.questions.filter((q, i) => isCorrect(q, answers[i])).length : null;
+    const wrong = hasAnswerKey ? test.questions.filter((q, i) => answers[i] !== null && !isCorrect(q, answers[i])).length : null;
     const blank = answers.filter((answer) => answer === null).length;
     const percent = hasAnswerKey ? Math.round(correct / test.questions.length * 100) : null;
     const elapsed = Math.min(test.durationMinutes * 60, Math.round((Date.now() - state.startedAt) / 1000));
     const cards = test.questions.map((q, i) => {
-      const status = answers[i] === null ? "blank" : hasAnswerKey ? (answers[i] === q.correct ? "correct" : "wrong") : "unscored";
+      const status = answers[i] === null ? "blank" : hasAnswerKey ? (isCorrect(q, answers[i]) ? "correct" : "wrong") : "unscored";
       const selected = answers[i] === null ? "Not answered" : `${letters[answers[i]]}. ${escapeHtml(q.options[answers[i]])}`;
-      const right = hasAnswerKey ? `${letters[q.correct]}. ${escapeHtml(q.options[q.correct])}` : "Answer key not included in the supplied paper";
+      const right = hasAnswerKey ? (Array.isArray(q.correct) ? q.correct.map((option) => `${letters[option]}. ${escapeHtml(q.options[option])}`).join(" / ") : `${letters[q.correct]}. ${escapeHtml(q.options[q.correct])}`) : "Answer key not included in the supplied paper";
       return `<article class="review-card ${status}" data-status="${status}"><div class="review-meta"><span>Question ${q.number}</span><span>·</span><span>${escapeHtml(q.topic)}</span><span class="status-pill">${status}</span></div><h3>${escapeHtml(q.question)}</h3><div class="answer-line"><b>Your answer</b><span>${selected}</span></div><div class="answer-line"><b>Correct answer</b><span>${right}</span></div><div class="explanation"><b>Explanation:</b> ${escapeHtml(q.explanation)}</div></article>`;
     }).join("");
     const score = hasAnswerKey ? `${correct} / ${test.questions.length} · ${percent}%` : "Pending official answer key";

@@ -6,6 +6,27 @@ source = Path(r"tmp\mdcat-columns.txt")
 output = Path("data.js")
 lines = source.read_text(encoding="utf-8").splitlines()
 
+# Official KMU-MDCAT 2024 Code B key (questions 1-180). A comma means either
+# listed option is accepted; * means all four options receive credit.
+code_b_key = """
+b a a a b d c d a d d a d a c a b d a b d b a a d a c d c d
+b a c a b a c d a a,b a c a b b b d a d c c d c a c d c b b b
+c c d d c a d c a d d d d d c b d b b b b c d c a d c d a d
+d b b b a a a b b c a d a c c c b c c d d c a c c d a d d c
+c d c b d c b d c d c * b b c a a a a d a c d a a c a d c c
+b a a a c c b d c a a a c b a b d c b a c a b d d c d c c c
+""".split()
+
+if len(code_b_key) != 180:
+    raise ValueError(f"Expected 180 Code B answers, found {len(code_b_key)}")
+
+def accepted_options(value):
+    if value == "*":
+        return [0, 1, 2, 3]
+    values = value.split(",")
+    indexes = [ord(option) - ord("a") for option in values]
+    return indexes[0] if len(indexes) == 1 else indexes
+
 questions = []
 current = None
 active_option = None
@@ -75,9 +96,9 @@ for number in range(1, 181):
         "topic": "MDCAT 2024",
         "question": q["question"],
         "options": q["options"],
-        "correct": None,
+        "correct": accepted_options(code_b_key[number - 1]),
         "difficulty": "",
-        "explanation": "Official answer key and explanation not included in the supplied question paper.",
+        "explanation": "Scored using the official KMU-MDCAT 2024 Code B answer key.",
     })
 
 payload = {"title": "MDCAT 2024 - Version B", "subject": "MDCAT", "durationMinutes": 180, "questions": selected}
