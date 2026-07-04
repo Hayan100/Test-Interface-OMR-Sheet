@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDCATEMY Test Desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="setup" class="setup-screen">
+    <main class="setup-card">
+      <div class="brand-mark">M</div>
+      <p class="eyebrow">MDCATEMY · FULL LENGTH PRACTICE</p>
+      <h1>Biology FLP 03</h1>
+      <p class="setup-copy">A paper-real test desk: question copy on the left, permanent OMR marking on the right.</p>
+      <div class="setup-grid">
+        <div><span>Questions</span><strong id="setupCount">81</strong></div>
+        <div><span>Time allowed</span><strong id="setupDuration">81 min</strong></div>
+        <div><span>Marking</span><strong>1 mark each</strong></div>
+      </div>
+      <div class="rules">
+        <h2>Before you begin</h2>
+        <p>Press and hold a bubble for one second to fill it. Once filled, an answer cannot be erased or changed.</p>
+        <p>The timer starts immediately. Fill your identity details, paper serial number and paper code directly on the OMR during the test.</p>
+        <p>Drag over question text to highlight it yellow. Your test submits automatically when time ends.</p>
+      </div>
+      <button id="startButton" class="primary-button">Start test</button>
+    </main>
+  </div>
+
+  <div id="exam" class="exam-shell hidden">
+    <header class="topbar">
+      <div class="topbar-brand"><span class="mini-mark">M</span><div><b>MDCATEMY</b><small id="testTitle">Biology FLP 03</small></div></div>
+      <div class="timer-block"><small>TIME REMAINING</small><strong id="timer">01:21:00</strong></div>
+      <button id="submitButton" class="submit-button">Submit test</button>
+    </header>
+
+    <main class="split-workspace">
+      <section class="panel question-panel">
+        <div class="panel-toolbar">
+          <div><b>Question Copy</b><span id="pageIndicator">81 questions</span></div>
+          <div class="toolbar-actions">
+            <button id="zoomOut" aria-label="Zoom out">−</button>
+            <span id="zoomValue">100%</span>
+            <button id="zoomIn" aria-label="Zoom in">+</button>
+            <button id="clearHighlights">Clear highlights</button>
+          </div>
+        </div>
+        <div id="paperViewport" class="paper-viewport" tabindex="0" aria-label="Scrollable question paper">
+          <article id="questionPaper" class="question-paper" aria-label="Question paper"></article>
+        </div>
+      </section>
+
+      <div class="splitter" aria-hidden="true"></div>
+
+      <section class="panel omr-panel">
+        <div class="panel-toolbar omr-toolbar">
+          <div><b>Interactive OMR Sheet</b><span>Hold a bubble for 1 second</span></div>
+          <div class="legend"><i></i> Permanent mark</div>
+        </div>
+        <div class="omr-viewport">
+          <article class="omr-sheet">
+            <div class="omr-heading">
+              <div class="omr-logo">MDCATEMY</div>
+              <div><h2>MDCATEMY FLPs OMR Sheet</h2><p>Use black ball point only</p></div>
+              <div class="barcode" aria-hidden="true"></div>
+            </div>
+            <div class="omr-note">Fill carefully. Cutting, erasing and changing a marked response are not allowed.</div>
+            <div class="omr-body">
+              <div id="omrGrid" class="omr-grid"></div>
+              <aside class="identity-panel">
+                <section class="roll-card"><h3>ROLL NO</h3><div id="rollDigits" class="roll-digits"></div><div id="rollBubbles" class="roll-bubbles"></div></section>
+                <section class="paper-code-card"><h3>QUESTION PAPER CODE</h3><button data-code="A"><b>A</b><i></i></button><button data-code="B"><b>B</b><i></i></button><button data-code="C"><b>C</b><i></i></button><button data-code="D"><b>D</b><i></i></button></section>
+                <section class="omr-instructions"><h3>INSTRUCTIONS</h3><ol><li>Use black ball point only.</li><li>Each MCQ has 4 options.</li><li>Fill the circle dark and complete.</li><li>Cutting and erasing are not allowed.</li><li>Do not fold or staple the sheet.</li></ol><div class="mark-sample"><span><i class="correct-mark"></i>CORRECT</span><span><i></i>INCORRECT</span></div></section>
+                <section class="identity-fields">
+                  <label><span>ROLL NUMBER</span><input id="sheetRoll" inputmode="numeric" maxlength="7"></label>
+                  <label><span>SERIAL NUMBER</span><input id="sheetSerial"></label>
+                  <label><span>NAME</span><input id="candidateDisplay" autocomplete="name"></label>
+                  <label><span>FATHER'S NAME</span><input id="sheetFather"></label>
+                  <label><span>TEST</span><input id="sheetTest" readonly></label>
+                  <label><span>TEST CENTER</span><input id="sheetCenter"></label>
+                  <label><span>TEST CITY</span><input id="sheetCity"></label>
+                  <label><span>CNIC / FORM B NUMBER</span><input id="sheetCnic" inputmode="numeric"></label>
+                </section>
+              </aside>
+            </div>
+            <footer class="omr-footer"><span>Candidate signature</span><span>Superintendent signature</span></footer>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="submitDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-icon">!</div>
+      <h2>Submit your test?</h2>
+      <p id="dialogMessage">Unanswered questions will be recorded as blank. Your submission cannot be changed.</p>
+      <div class="dialog-actions"><button value="cancel">Return to test</button><button id="confirmSubmit" value="default" class="danger-button">Submit now</button></div>
+    </form>
+  </dialog>
+
+  <section id="results" class="results-screen hidden"></section>
+
+  <div id="tourLayer" class="tour-layer hidden" aria-live="polite">
+    <div class="tour-scrim"></div>
+    <div id="tourSpotlight" class="tour-spotlight"></div>
+    <aside class="tour-card">
+      <div class="tour-topline"><span id="tourStepLabel">STEP 1 OF 6</span><button id="tourSkip">Skip tour</button></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourBody"></p>
+      <div class="tour-footer"><button id="tourBack">Back</button><div id="tourDots" class="tour-dots"></div><button id="tourNext" class="tour-next">Next</button></div>
+    </aside>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
