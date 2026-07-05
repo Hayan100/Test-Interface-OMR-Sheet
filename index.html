@@ -24,6 +24,11 @@
         <p>The timer starts immediately. Fill your identity details, paper serial number and paper code directly on the OMR during the test.</p>
         <p>Drag over question text to highlight it yellow. Your test submits automatically when time ends.</p>
       </div>
+      <div class="exam-options" aria-label="Test experience options">
+        <label><input id="feedbackToggle" type="checkbox" checked><span><b>Paper sounds &amp; haptics</b><small>Subtle optional feedback for pages, pen and bubbles</small></span></label>
+        <label><input id="strictToggle" type="checkbox"><span><b>Strict Simulation</b><small>Fullscreen, app-switch logging and copy protection</small></span></label>
+      </div>
+      <button id="resumeButton" class="resume-button hidden" type="button">Resume saved attempt</button>
       <button id="startButton" class="primary-button">Start test</button>
     </main>
   </div>
@@ -40,6 +45,9 @@
         <div class="panel-toolbar">
           <div><b>Question Copy</b><span id="pageIndicator">81 questions</span></div>
           <div class="toolbar-actions">
+            <button id="selectTool" class="tool-button active" type="button" aria-pressed="true" title="Select and highlight text">Select</button>
+            <button id="penTool" class="tool-button" type="button" aria-pressed="false" title="Write, underline or circle">Pen</button>
+            <button id="undoInk" type="button" title="Undo last pen stroke">Undo</button>
             <button id="zoomOut" aria-label="Zoom out">−</button>
             <span id="zoomValue">100%</span>
             <button id="zoomIn" aria-label="Zoom in">+</button>
@@ -49,6 +57,11 @@
         <div id="paperViewport" class="paper-viewport" tabindex="0" aria-label="Scrollable question paper">
           <article id="questionPaper" class="question-paper" aria-label="Question paper"></article>
         </div>
+        <nav class="paper-navigation" aria-label="Question paper pages">
+          <button id="previousPage" type="button">Previous</button>
+          <span id="currentPage">Page 1</span>
+          <button id="nextPage" type="button">Next</button>
+        </nav>
       </section>
 
       <div class="splitter" aria-hidden="true"></div>
@@ -107,6 +120,7 @@
   </dialog>
 
   <section id="results" class="results-screen hidden"></section>
+  <div id="examToast" class="exam-toast" role="status" aria-live="polite"></div>
 
   <div id="tourLayer" class="tour-layer hidden" aria-live="polite">
     <div class="tour-scrim"></div>
