@@ -53,10 +53,16 @@
 
       <div class="splitter" aria-hidden="true"></div>
 
-      <section class="panel omr-panel">
+      <button id="mobileOmrButton" class="mobile-omr-button" type="button" aria-controls="omrPanel" aria-expanded="false">
+        <span>Answer sheet</span><small>Open OMR</small>
+      </button>
+      <div id="mobileOmrBackdrop" class="mobile-omr-backdrop" aria-hidden="true"></div>
+
+      <section id="omrPanel" class="panel omr-panel" aria-hidden="false">
         <div class="panel-toolbar omr-toolbar">
           <div><b>Interactive OMR Sheet</b><span>Hold a bubble for 1 second</span></div>
           <div class="legend"><i></i> Permanent mark</div>
+          <button id="mobileOmrClose" class="mobile-omr-close" type="button" aria-label="Close answer sheet">Close</button>
         </div>
         <div class="omr-viewport">
           <article class="omr-sheet">

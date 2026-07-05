@@ -51,6 +51,7 @@ button { cursor:pointer; }
 .toolbar-actions button:last-child { padding:0 10px; font-size:11px; }
 #zoomValue { font-size:11px; min-width:42px; text-align:center; color:#56615a; }
 .splitter { background:#c7d0ca; border-left:1px solid #adb9b1; border-right:1px solid #e6eae7; }
+.mobile-omr-button,.mobile-omr-close,.mobile-omr-backdrop { display:none; }
 .paper-viewport,.omr-viewport { flex:1 1 0; min-height:0; height:0; overflow-x:auto; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; background:#dfe4e0; }
 .question-paper { width:calc(100% - 28px); max-width:780px; min-height:100%; margin:14px auto 50px; background:transparent; transform-origin:top center; transition:width .15s; font-family:Arial,Helvetica,sans-serif; user-select:text; }
 .paper-page { position:relative; min-height:1010px; margin:0 auto 18px; padding:38px 42px 42px; background:white; box-shadow:0 4px 18px #34443a26; }
@@ -197,4 +198,61 @@ dialog::backdrop { background:#08150f99; backdrop-filter:blur(3px); }
 .tour-dots i { width:6px; height:6px; border-radius:50%; background:#ffffff48; }
 .tour-dots i.active { width:18px; border-radius:4px; background:#f5c84c; }
 @keyframes tourPulse { 0%,100% { opacity:.35; transform:scale(1); } 50% { opacity:1; transform:scale(1.02); } }
-@media (max-width:1000px) { .topbar { grid-template-columns:1fr 140px 100px; gap:12px; } .split-workspace { grid-template-columns:1fr; overflow:auto; } .question-panel,.omr-panel { height:calc(100vh - 72px); } .splitter { display:none; } }
+@media (max-width:700px) {
+  body.mobile-omr-open { overflow:hidden; }
+  .setup-screen { padding:16px; }
+  .setup-card { padding:28px 22px; border-radius:18px; }
+  .setup-card h1 { font-size:34px; }
+  .setup-grid { grid-template-columns:1fr; }
+  .setup-grid div { border-right:0; border-bottom:1px solid var(--line); }
+  .topbar { height:60px; grid-template-columns:1fr auto auto; gap:8px; padding:0 10px; }
+  .topbar-brand small,.timer-block small { display:none; }
+  .mini-mark { width:30px; height:30px; }
+  .timer-block { padding-left:8px; }
+  .timer-block strong { font-size:15px; }
+  .submit-button { padding:8px 9px; font-size:12px; }
+  .split-workspace { height:calc(100dvh - 60px); display:block; overflow:hidden; }
+  .question-panel { height:100%; }
+  .splitter { display:none; }
+  .panel-toolbar { height:auto; min-height:50px; flex-basis:auto; padding:7px 10px; }
+  .toolbar-actions { gap:3px; }
+  .toolbar-actions button { min-width:28px; }
+  .toolbar-actions button:last-child { max-width:72px; height:auto; min-height:30px; line-height:1.1; padding:4px 6px; }
+  #zoomValue { min-width:35px; }
+  .paper-viewport { height:0; overflow-x:hidden; background:#dfe4e0; scrollbar-gutter:auto; }
+  .question-paper { width:100% !important; margin:0; zoom:1 !important; }
+  .paper-page { min-height:0; margin:0 0 10px; padding:24px 18px 34px; box-shadow:none; }
+  .mdcat-paper-header { grid-template-columns:32px 1fr 72px; gap:6px; }
+  .mdcat-paper-header h1 { font-size:13px; }
+  .paper-code-heading { font-size:12px; }
+  .mdcat-paper-meta { gap:9px; font-size:8px; }
+  .question-line { padding-left:25px; text-indent:-25px; font-size:15px; line-height:1.48; }
+  .paper-options { margin-left:27px; gap:5px; font-size:14px; line-height:1.4; }
+  .question-block { margin-bottom:20px; }
+  .mobile-omr-button { position:fixed; right:14px; bottom:max(16px,env(safe-area-inset-bottom)); z-index:30; display:flex; flex-direction:column; align-items:flex-start; min-width:138px; padding:12px 16px; border:0; border-radius:16px; color:white; background:var(--green); box-shadow:0 8px 24px #092e2370; font-weight:850; }
+  .mobile-omr-button small { margin-top:2px; color:#cde5da; font-size:10px; font-weight:600; }
+  .mobile-omr-backdrop { position:fixed; inset:0; z-index:38; background:#07150f99; }
+  body.mobile-omr-open .mobile-omr-backdrop { display:block; }
+  .omr-panel { position:fixed; inset:0; z-index:40; display:flex; height:100dvh; background:#e4e9e5; transform:translateY(105%); transition:transform .25s ease; visibility:hidden; }
+  body.mobile-omr-open .omr-panel { transform:translateY(0); visibility:visible; }
+  .omr-toolbar { flex:0 0 auto; position:relative; padding:10px 12px; background:#f7faf8; }
+  .omr-toolbar .legend { display:none; }
+  .mobile-omr-close { display:block; border:1px solid #b8c5bd; border-radius:8px; padding:8px 12px; background:white; color:var(--green); font-weight:800; }
+  .omr-viewport { height:0; overflow-x:hidden; scrollbar-gutter:auto; background:#e4e9e5; }
+  .omr-sheet { width:100%; min-width:0; margin:0; padding:12px; box-shadow:none; }
+  .omr-heading { grid-template-columns:1fr; }
+  .omr-logo,.barcode { display:none; }
+  .omr-heading h2 { font-size:16px; }
+  .omr-body { display:flex; flex-direction:column; gap:18px; }
+  .omr-grid { grid-template-columns:1fr; gap:0; padding:0; }
+  .omr-column { border:0; padding:0; }
+  .omr-row { grid-template-columns:48px repeat(4,48px); justify-content:center; gap:9px; min-height:62px; border-bottom:1px solid #d8ded9; }
+  .omr-number { font-size:15px; }
+  .bubble { width:44px; height:44px; border-width:2px; font-size:14px; }
+  .bubble::after { inset:4px; }
+  .identity-panel { order:-1; }
+  .omr-footer { margin-top:15px; }
+  .tour-layer { display:none !important; }
+}
+
+@media (min-width:701px) and (max-width:1000px) { .topbar { grid-template-columns:1fr 140px 100px; gap:12px; } .split-workspace { grid-template-columns:1fr; overflow:auto; } .question-panel,.omr-panel { height:calc(100vh - 72px); } .splitter { display:none; } }

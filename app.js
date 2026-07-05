@@ -93,7 +93,15 @@
     $("setup").classList.add("hidden");
     $("exam").classList.remove("hidden");
     $("timer").textContent = formatClock(test.durationMinutes * 60);
-    requestAnimationFrame(() => startTour());
+    requestAnimationFrame(() => window.matchMedia("(max-width: 700px)").matches ? beginTimer() : startTour());
+  }
+
+  function setMobileOmr(open) {
+    document.body.classList.toggle("mobile-omr-open", open);
+    $("mobileOmrButton").setAttribute("aria-expanded", String(open));
+    $("omrPanel").setAttribute("aria-hidden", String(!open));
+    if (open) requestAnimationFrame(() => $("mobileOmrClose").focus());
+    else $("mobileOmrButton").focus();
   }
 
   function beginTimer() {
@@ -172,6 +180,7 @@
       paperCode: document.querySelector(".paper-code-card button.locked")?.dataset.code || "",
     };
     clearInterval(state.timerId);
+    document.body.classList.remove("mobile-omr-open");
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
@@ -281,15 +290,21 @@
 
   renderPaper();
   renderOMR();
+  $("omrPanel").setAttribute("aria-hidden", String(window.matchMedia("(max-width: 700px)").matches));
   $("startButton").addEventListener("click", startTest);
   $("submitButton").addEventListener("click", requestSubmit);
   $("confirmSubmit").addEventListener("click", (event) => { event.preventDefault(); submitTest(false); });
   $("questionPaper").addEventListener("mouseup", addHighlight);
+  $("questionPaper").addEventListener("touchend", () => setTimeout(addHighlight, 250), { passive: true });
   $("clearHighlights").addEventListener("click", clearHighlights);
   $("zoomIn").addEventListener("click", () => setZoom(.1));
   $("zoomOut").addEventListener("click", () => setZoom(-.1));
   $("tourNext").addEventListener("click", () => { if (tourIndex === tourSteps.length - 1) finishTour(); else { tourIndex += 1; showTourStep(); } });
   $("tourBack").addEventListener("click", () => { if (tourIndex > 0) { tourIndex -= 1; showTourStep(); } });
   $("tourSkip").addEventListener("click", finishTour);
+  $("mobileOmrButton").addEventListener("click", () => setMobileOmr(true));
+  $("mobileOmrClose").addEventListener("click", () => setMobileOmr(false));
+  $("mobileOmrBackdrop").addEventListener("click", () => setMobileOmr(false));
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && document.body.classList.contains("mobile-omr-open")) setMobileOmr(false); });
   window.addEventListener("resize", positionTourSpotlight);
 })();
